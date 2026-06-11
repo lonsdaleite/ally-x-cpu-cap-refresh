@@ -57,9 +57,11 @@ curl -fsSL "https://github.com/lonsdaleite/ally-x-cpu-cap-refresh/archive/refs/h
 
 The install script copies files to:
 
-- `/usr/local/bin/refresh-cpu-cap.sh`
+- `/var/lib/ally-x-cpu-cap-refresh/refresh-cpu-cap.sh`
 - `/etc/systemd/system/refresh-cpu-cap-after-power-change.service`
 - `/etc/udev/rules.d/99-refresh-cpu-cap-on-power.rules`
+
+`/var` and `/etc` are writable on SteamOS; `/usr` is read-only there.
 
 It also reloads systemd and udev rules.
 

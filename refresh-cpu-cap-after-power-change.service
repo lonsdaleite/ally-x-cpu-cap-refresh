@@ -3,4 +3,4 @@ Description=Refresh amd-pstate CPU cap after power source change
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/refresh-cpu-cap.sh
+ExecStart=/var/lib/ally-x-cpu-cap-refresh/refresh-cpu-cap.sh

@@ -12,10 +12,12 @@ SCRIPT_SRC="$SCRIPT_DIR/refresh-cpu-cap.sh"
 SERVICE_SRC="$SCRIPT_DIR/refresh-cpu-cap-after-power-change.service"
 UDEV_SRC="$SCRIPT_DIR/99-refresh-cpu-cap-on-power.rules"
 
-SCRIPT_DST="/usr/local/bin/refresh-cpu-cap.sh"
+# /usr is read-only on SteamOS (ostree). /var and /etc overlays are writable.
+SCRIPT_DST="/var/lib/ally-x-cpu-cap-refresh/refresh-cpu-cap.sh"
 SERVICE_DST="/etc/systemd/system/refresh-cpu-cap-after-power-change.service"
 UDEV_DST="/etc/udev/rules.d/99-refresh-cpu-cap-on-power.rules"
 
+mkdir -p "$(dirname "$SCRIPT_DST")"
 install -m 755 "$SCRIPT_SRC" "$SCRIPT_DST"
 install -m 644 "$SERVICE_SRC" "$SERVICE_DST"
 install -m 644 "$UDEV_SRC" "$UDEV_DST"

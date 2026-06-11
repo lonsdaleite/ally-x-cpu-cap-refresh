@@ -6,7 +6,9 @@ if [[ "${EUID}" -ne 0 ]]; then
   exit 1
 fi
 
-rm -f /usr/local/bin/refresh-cpu-cap.sh
+rm -f /var/lib/ally-x-cpu-cap-refresh/refresh-cpu-cap.sh
+rmdir /var/lib/ally-x-cpu-cap-refresh 2>/dev/null || true
+
 rm -f /etc/systemd/system/refresh-cpu-cap-after-power-change.service
 rm -f /etc/udev/rules.d/99-refresh-cpu-cap-on-power.rules
 
