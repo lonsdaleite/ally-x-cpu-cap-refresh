@@ -18,7 +18,7 @@ Manually changing `scaling_max_freq` from `2000000` to `1970000` and then back t
 
 ## What this workaround does
 
-On `AC0` plug/unplug (`online` 1→0) events, systemd starts a oneshot service.
+On `AC0` mains `power_supply` change events, systemd starts a oneshot service.
 
 The service runs a script that waits 1 second before doing anything. This delay is a balance between reacting quickly and still letting immediate power state changes settle.
 
