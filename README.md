@@ -63,6 +63,8 @@ The install script copies files to:
 
 `/var` and `/etc` are writable on SteamOS; `/usr` is read-only there.
 
+On Bazzite, SELinux blocks direct execution of scripts under `/var/lib`. The systemd unit invokes `/usr/bin/bash` on the script path instead of executing the `.sh` file directly.
+
 It also reloads systemd and udev rules.
 
 ## Manual test
